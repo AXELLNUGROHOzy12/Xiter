@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XITERCSX STORE</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background:#1a1212;
+      font-family:'Inter',sans-serif;
+      color:#e0e0e0;
+    }
+
+    header {
+      background:linear-gradient(135deg, #3d0c0c 0%, #2b0707 100%);
+      padding:14px 18px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      box-shadow:0 4px 12px rgba(139,0,0,0.4);
+      position:sticky;
+      top:0;
+      z-index:100;
+      border-bottom:1px solid #5c1010;
+    }
+    header div:first-child { font-weight:600; font-size:15px; color:#ffcccc; }
+    .ai-bot {
+      background:#8b0000;
+      color:#fff;
+      padding:8px 18px;
+      border-radius:6px;
+      font-weight:600;
+      font-size:14px;
+      box-shadow:0 2px 8px rgba(139,0,0,0.5);
+    }
+
+    .hero {
+      text-align:center;
+      padding:45px 20px 25px;
+      background:linear-gradient(to bottom, #2b0707, #1a1212);
+    }
+    .profile {
+      width:140px;
+      height:140px;
+      background:linear-gradient(135deg, #8b0000, #b22222);
+      margin:0 auto 18px;
+      border-radius:16px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-size:60px;
+      box-shadow:0 6px 20px rgba(139,0,0,0.6);
+      border:2px solid #dc143c;
+    }
+    .hero h2 { color:#ff6b6b; margin-bottom:8px; font-size:24px; }
+    .hero p { color:#996666; font-size:15px; }
+
+    .product {
+      background:#291717;
+      margin:15px;
+      padding:18px;
+      border-radius:12px;
+      box-shadow:0 3px 10px rgba(0,0,0,0.5);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      border:1px solid #442222;
+      transition:transform 0.2s, border 0.2s;
+    }
+    .product:hover { transform:translateY(-2px); border-color:#8b0000; }
+    .product h3 { color:#ff8080; font-size:17px; }
+    .product p { color:#886666; font-size:14px; margin-top:4px; }
+    .price {
+      color:#ff4d4d;
+      font-weight:700;
+      font-size:19px;
+      text-shadow:0 0 8px rgba(255,77,77,0.3);
+      margin-bottom: 5px;
+      text-align: right;
+    }
+
+    .btn-lihat {
+      background:linear-gradient(135deg, #8b0000, #a52a2a);
+      color:white;
+      padding:9px 22px;
+      border:none;
+      border-radius:8px;
+      font-weight:600;
+      font-size:14px;
+      box-shadow:0 3px 10px rgba(139,0,0,0.4);
+      transition:all 0.2s;
+      cursor:pointer;
+    }
+    .btn-lihat:hover { background:linear-gradient(135deg, #a52a2a, #cd5c5c); }
+
+    .modal {
+      display:none;
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      background:rgba(10,5,5,0.96);
+      z-index:1000;
+      align-items:center;
+      justify-content:center;
+      padding:15px;
+      overflow-y: auto;
+    }
+    .modal-content {
+      background:linear-gradient(145deg, #2b1818, #1f1010);
+      width:100%;
+      max-width:460px;
+      border-radius:16px;
+      padding:25px;
+      color:#e0e0e0;
+      border:1px solid #552222;
+      box-shadow:0 10px 35px rgba(139,0,0,0.3);
+    }
+    .modal-content h2 { color:#ff6666; margin-bottom:15px; font-size:20px; }
+    label { color:#cc8888; font-weight:500; font-size:14px; display:block; margin-top:12px; }
+
+    input, select {
+      width:100%;
+      padding:12px;
+      margin:6px 0 10px;
+      border:1px solid #553333;
+      border-radius:8px;
+      background:#1a0f0f;
+      color:#fff;
+      font-size:15px;
+    }
+    input:focus, select:focus { outline:none; border-color:#8b0000; box-shadow:0 0 0 3px rgba(139,0,0,0.2); }
+
+    .payment-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 10px 0;
+    }
+    .pay-option {
+      background: #1a0f0f;
+      border: 1px solid #553333;
+      padding: 10px;
+      border-radius: 8px;
+      text-align: center;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      transition: all 0.2s;
+    }
+    .pay-option.active {
+      border-color: #ff4d4d;
+      background: #3d0c0c;
+      color: #fff;
+    }
+
+    .buy-btn {
+      width:100%;
+      padding:16px;
+      background:linear-gradient(135deg, #8b0000, #b22222);
+      color:white;
+      border:none;
+      border-radius:10px;
+      font-size:16px;
+      font-weight:600;
+      margin-top:15px;
+      box-shadow:0 4px 12px rgba(139,0,0,0.5);
+      transition:all 0.3s;
+      cursor:pointer;
+    }
+    .buy-btn:hover { background:linear-gradient(135deg, #a52a2a, #dc143c); }
+    .buy-btn:disabled {
+      background:#3a2a2a;
+      color:#886666;
+      cursor:not-allowed;
+      box-shadow:none;
+    }
+
+    .qris-box {
+      text-align:center;
+      padding:20px;
+      background:#241515;
+      border-radius:14px;
+      margin:15px 0;
+      border:1px solid #442222;
+    }
+    .qris-image {
+      width:220px;
+      height:220px;
+      margin:15px auto;
+      background:#fff;
+      border:5px solid #8b0000;
+      border-radius:14px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+      box-shadow:0 6px 20px rgba(139,0,0,0.5);
+    }
+    .qris-image img {
+      width:100%;
+      height:100%;
+      object-fit:contain;
+    }
+
+    .chat-btn {
+      display:block;
+      width:100%;
+      padding:15px;
+      background:linear-gradient(135deg, #128c7e, #25d366);
+      color:white;
+      text-decoration:none;
+      text-align:center;
+      border:none;
+      border-radius:10px;
+      font-size:16px;
+      font-weight:600;
+      transition:all 0.3s;
+      box-shadow:0 4px 12px rgba(18,140,126,0.4);
+    }
+    .chat-btn:hover { background:linear-gradient(135deg, #075e54, #128c7e); transform:translateY(-2px); }
+
+    .catatan {
+      color:#ff6666;
+      font-size:13px;
+      margin:12px 0 0;
+      font-weight:500;
+      line-height:1.5;
+    }
+    #formPrice, #formDiscount { color:#ff4d4d !important; font-weight: bold; margin-top: 5px; }
+    .info-tujuan {
+      background: #1a0f0f;
+      padding: 12px;
+      border-radius: 8px;
+      margin: 10px 0;
+      border: 1px dashed #ff4d4d;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    /* ---------- verifikasi nomor WA ---------- */
+    .verify-btn {
+      width:100%;
+      padding:11px;
+      background:linear-gradient(135deg, #444, #666);
+      color:#fff;
+      border:none;
+      border-radius:8px;
+      font-weight:600;
+      font-size:14px;
+      cursor:pointer;
+      margin-top:4px;
+      transition:all .2s;
+    }
+    .verify-btn:hover { filter:brightness(1.1); }
+    .verify-btn:disabled { opacity:.5; cursor:not-allowed; }
+    #verifikasiBox { margin-top:8px; }
+    #statusVerifikasi { font-size:13px; margin-top:6px; min-height:1.2em; }
+    #statusVerifikasi.ok { color:#4ade80; }
+    #statusVerifikasi.err { color:#ff6666; }
+    .verif-badge {
+      display:inline-block;
+      font-size:12px;
+      font-weight:600;
+      padding:4px 10px;
+      border-radius:20px;
+      margin-left:6px;
+      background:#1a0f0f;
+      border:1px solid #553333;
+      color:#886666;
+    }
+    .verif-badge.ok { color:#4ade80; border-color:#2e7d4f; }
+
+    /* ---------- tombol pengaturan tersembunyi ---------- */
+    #menuDots{
+      position:fixed;
+      top:14px; right:14px;
+      z-index:1200;
+      width:34px; height:34px;
+      border-radius:50%;
+      border:1px solid #5c1010;
+      background:#2b0707;
+      color:#ffcccc;
+      font-size:1.2rem;
+      line-height:1;
+      cursor:pointer;
+      display:flex; align-items:center; justify-content:center;
+      box-shadow:0 4px 12px rgba(139,0,0,0.4);
+    }
+    .settings-overlay{
+      display:none;
+      position:fixed; inset:0;
+      background:rgba(10,5,5,0.75);
+      z-index:1300;
+      align-items:center; justify-content:center;
+      padding:20px;
+    }
+    .settings-box{
+      position:relative;
+      width:100%; max-width:340px;
+      background:linear-gradient(145deg, #2b1818, #1f1010);
+      border:1px solid #552222;
+      border-radius:14px;
+      padding:24px 20px;
+    }
+    .settings-close{
+      position:absolute; top:10px; right:14px;
+      background:none; border:none;
+      color:#cc8888; font-size:1.3rem; cursor:pointer;
+    }
+    .settings-box h2{ color:#ff6666; font-size:17px; margin-bottom:12px; }
+    .settings-hint{ font-size:12px; color:#886666; margin-top:6px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>XITERCSX ORDER BY WEBSITE</div>
+    <div class="ai-bot">AI BOT</div>
+  </header>
+
+  <!-- ============ Tombol & modal pengaturan tersembunyi (link backend) ============ -->
+  <button id="menuDots" aria-label="Pengaturan" title="Pengaturan">⋮</button>
+
+  <div class="settings-overlay" id="settingsOverlay">
+    <div class="settings-box">
+      <button class="settings-close" id="settingsClose">✖</button>
+
+      <div id="passStep">
+        <h2>Masukkan Sandi</h2>
+        <input type="password" id="settingsPass" placeholder="Sandi pengaturan">
+        <button class="verify-btn" id="unlockSettings">Buka</button>
+        <p id="passErr" style="display:none;color:#ff6666;font-size:13px;margin-top:6px;">Sandi salah.</p>
+      </div>
+
+      <div id="linkStep" style="display:none;">
+        <h2>Link Backend</h2>
+        <input type="text" id="backendUrlInput" placeholder="Contoh: http://192.168.1.10:3001">
+        <button class="verify-btn" id="saveBackendUrl">Simpan & Hubungkan</button>
+        <p class="settings-hint" id="backendStatus">Mengecek koneksi...</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="profile">👑</div>
+    <h2>XITERCSX OFFICIAL PRODUK</h2>
+    <p>XiterCsx Store • Amanah & Terpercaya</p>
+  </div>
+
+  <div class="product">
+    <div>
+      <h3>Panel Bot Whatsapp</h3>
+      <p>Pilihan Kapasitas 1 GB - 10 GB & UNLIMITED</p>
+    </div>
+    <div>
+      <div class="price">Rp 2.000++</div>
+      <button class="btn-lihat" onclick="openForm('panel')">LIHAT</button>
+    </div>
+  </div>
+
+  <div class="product">
+    <div>
+      <h3>Sewa Bot WhatsApp</h3>
+      <p>Pilihan Durasi 1 - 30 Hari</p>
+    </div>
+    <div>
+      <div class="price">Rp 1.500++</div>
+      <button class="btn-lihat" onclick="openForm('sewa')">LIHAT</button>
+    </div>
+  </div>
+
+  <div class="modal" id="formModal">
+    <div class="modal-content">
+      <button onclick="closeForm()" style="float:right;background:none;border:none;font-size:28px;cursor:pointer;color:#ff6666">✖</button>
+      <h2 id="formTitle">Form Pemesanan</h2>
+
+      <div id="panelContainer" style="display:none;">
+        <label>Pilih Kapasitas Panel</label>
+        <select id="kapasitasPanel" onchange="updateHarga()">
+          <option value="1 GB" data-harga="2000">Kapasitas 1 GB - Rp 2.000</option>
+          <option value="2 GB" data-harga="3000">Kapasitas 2 GB - Rp 3.000</option>
+          <option value="3 GB" data-harga="4000">Kapasitas 3 GB - Rp 4.000</option>
+          <option value="4 GB" data-harga="5000">Kapasitas 4 GB - Rp 5.000</option>
+          <option value="5 GB" data-harga="6000">Kapasitas 5 GB - Rp 6.000</option>
+          <option value="6 GB" data-harga="7000">Kapasitas 6 GB - Rp 7.000</option>
+          <option value="7 GB" data-harga="8000">Kapasitas 7 GB - Rp 8.000</option>
+          <option value="8 GB" data-harga="9000">Kapasitas 8 GB - Rp 9.000</option>
+          <option value="9 GB" data-harga="10000">Kapasitas 9 GB - Rp 10.000</option>
+          <option value="10 GB" data-harga="11000">Kapasitas 10 GB - Rp 11.000</option>
+          <option value="UNLIMITED" data-harga="25000">Kapasitas UNLIMITED - Rp 25.000</option>
+        </select>
+      </div>
+
+      <div id="durasiContainer" style="display:none;">
+        <label>Pilih Durasi Sewa</label>
+        <select id="durasiSewa" onchange="updateHarga()">
+          <option value="1 Hari" data-harga="1500">1 Hari - Rp 1.500</option>
+          <option value="2 Hari" data-harga="2200">2 Hari - Rp 2.200</option>
+          <option value="3 Hari" data-harga="3000">3 Hari - Rp 3.000</option>
+          <option value="4 Hari" data-harga="3700">4 Hari - Rp 3.700</option>
+          <option value="5 Hari" data-harga="4500">5 Hari - Rp 4.500</option>
+          <option value="6 Hari" data-harga="5500">6 Hari - Rp 5.500</option>
+          <option value="7 Hari" data-harga="7000">7 Hari - Rp 7.000</option>
+          <option value="30 Hari" data-harga="30000">30 Hari - Rp 30.000</option>
+        </select>
+      </div>
+
+      <div style="margin-top: 10px;">
+        <span style="color:#cc8888;">Total Harga:</span>
+        <div id="formPrice">Rp 0</div>
+      </div>
+
+      <label>Username / Nama Kamu</label>
+      <input type="text" id="nama" placeholder="Masukkan nama...">
+
+      <label>Nomor WhatsApp Kamu <span class="verif-badge" id="verifBadge">Belum diverifikasi</span></label>
+      <input type="text" id="nomor" placeholder="Contoh: 628xxxxxxxxx" oninput="resetVerifikasi()">
+      <button type="button" class="verify-btn" id="btnKirimKode" onclick="kirimKodeVerifikasi()">Kirim Kode Verifikasi</button>
+
+      <div id="verifikasiBox" style="display:none;">
+        <label>Masukkan Kode Verifikasi (4 digit)</label>
+        <input type="text" id="kodeVerifikasi" maxlength="4" placeholder="0000" inputmode="numeric">
+        <button type="button" class="verify-btn" onclick="cekKodeVerifikasi()">Verifikasi Kode</button>
+      </div>
+      <p id="statusVerifikasi"></p>
+
+      <label>Kode Kupon (opsional)</label>
+      <input type="text" id="kupon" placeholder="Masukkan kode kupon..." oninput="hitungDiskon()">
+      <div id="formDiscount"></div>
+
+      <label>Metode Pembayaran</label>
+      <div class="payment-options">
+        <div class="pay-option active" id="opt-qris" onclick="selectPayment('QRIS')">QRIS</div>
+        <div class="pay-option" id="opt-dana" onclick="selectPayment('DANA')">DANA</div>
+        <div class="pay-option" id="opt-gopay" onclick="selectPayment('GoPay')">GoPay</div>
+      </div>
+
+      <button class="buy-btn" id="btnLanjut" onclick="prosesPembayaran()" disabled>VERIFIKASI NOMOR DULU</button>
+    </div>
+  </div>
+
+  <div class="modal" id="paymentModal">
+    <div class="modal-content">
+      <button onclick="closePayment()" style="float:right;background:none;border:none;font-size:28px;cursor:pointer;color:#884444;">×</button>
+      <h2 style="text-align:center;" id="payModalTitle">PEMBAYARAN</h2>
+      <p style="text-align:center;margin-bottom:15px;color:#886666;" id="payModalSub">Silahkan selesaikan pembayaran Anda</p>
+
+      <div id="qrisBox" class="qris-box" style="display:none;">
+        <div class="qris-image">
+          <img src="qris.jpg" alt="QRIS XITERCSX">
+        </div>
+      </div>
+
+      <div id="manualBox" class="info-tujuan" style="display:none;">
+        <p style="color:#ffcccc; font-weight:bold; font-size:16px;">Nomor Tujuan E-Wallet:</p>
+        <p style="font-size:20px; color:#fff; margin:5px 0; font-weight:bold; letter-spacing:1px;">085939407602</p>
+        <p style="color:#886666; font-size:12px;">A/N XITERCSX STORE</p>
+      </div>
+
+      <div class="qris-box" style="margin-top:10px;">
+        <p style="font-size:19px; font-weight:bold; color:#ff4d4d;">Total Bayar: Rp <span id="qrAmount"></span></p>
+        <p class="catatan">⚠️ Setelah transfer sukses,<br>wajib kirim bukti ke Owner agar bot diproses!</p>
+      </div>
+
+      <a href="" id="linkWA" target="_blank" class="chat-btn">💬 CHAT OWNER + KIRIM BUKTI</a>
+    </div>
+  </div>
+
+  <script>
+    /* ============ Penyimpanan aman (localStorage kalau ada, fallback ke memori) ============ */
+    const memoryStore = {};
+    const simpanan = {
+      get(key){
+        try { return localStorage.getItem(key); } catch(e) { return memoryStore[key] || null; }
+      },
+      set(key, val){
+        try { localStorage.setItem(key, val); } catch(e) { memoryStore[key] = val; }
+      }
+    };
+
+    /* ============ Konfigurasi backend (bisa diubah lewat menu ⋮) ============ */
+    // Karena frontend & backend sekarang disajikan dari server yang sama,
+    // defaultnya otomatis pakai alamat halaman ini sendiri.
+    let BACKEND_URL = simpanan.get('xitercsx_backend_url') || window.location.origin;
+
+    const SANDI_PENGATURAN = 'xitercsx';
+    let pengaturanTerbuka = false;
+
+    const menuDots = document.getElementById('menuDots');
+    const settingsOverlay = document.getElementById('settingsOverlay');
+    const settingsClose = document.getElementById('settingsClose');
+    const passStep = document.getElementById('passStep');
+    const linkStep = document.getElementById('linkStep');
+    const settingsPass = document.getElementById('settingsPass');
+    const passErr = document.getElementById('passErr');
+    const backendUrlInput = document.getElementById('backendUrlInput');
+    const backendStatus = document.getElementById('backendStatus');
+
+    function bukaPengaturan(){
+      settingsOverlay.style.display = 'flex';
+      backendUrlInput.value = BACKEND_URL;
+      if(pengaturanTerbuka){
+        passStep.style.display = 'none';
+        linkStep.style.display = 'block';
+      }else{
+        passStep.style.display = 'block';
+        linkStep.style.display = 'none';
+        settingsPass.value = '';
+        passErr.style.display = 'none';
+      }
+    }
+    menuDots.addEventListener('click', bukaPengaturan);
+    settingsClose.addEventListener('click', () => settingsOverlay.style.display = 'none');
+    settingsOverlay.addEventListener('click', (e) => { if(e.target === settingsOverlay) settingsOverlay.style.display = 'none'; });
+
+    // Cek otomatis begitu halaman dibuka — biasanya langsung "Terhubung" karena satu server
+    (async () => {
+      try{
+        const res = await fetch(`${BACKEND_URL}/ping`);
+        backendStatus.textContent = res.ok ? '✅ Terhubung ke backend.' : '⚠️ Backend merespons tapi ada error.';
+      }catch(e){
+        backendStatus.textContent = '❌ Belum terhubung: ' + e.message;
+      }
+    })();
+
+    document.getElementById('unlockSettings').addEventListener('click', () => {
+      if(settingsPass.value === SANDI_PENGATURAN){
+        pengaturanTerbuka = true;
+        passStep.style.display = 'none';
+        linkStep.style.display = 'block';
+      }else{
+        passErr.style.display = 'block';
+      }
+    });
+
+    document.getElementById('saveBackendUrl').addEventListener('click', async () => {
+      const url = backendUrlInput.value.trim().replace(/\/$/, '');
+      if(!url){ backendStatus.textContent = 'Isi link backend dulu.'; return; }
+      BACKEND_URL = url;
+      simpanan.set('xitercsx_backend_url', url);
+      backendStatus.textContent = 'Mengecek koneksi...';
+      try{
+        const res = await fetch(`${BACKEND_URL}/ping`);
+        if(res.ok){
+          backendStatus.textContent = '✅ Terhubung ke backend.';
+        }else{
+          backendStatus.textContent = '⚠️ Backend merespons tapi ada error.';
+        }
+      }catch(e){
+        backendStatus.textContent = '❌ Gagal terhubung: ' + e.message;
+      }
+    });
+
+    /* ============ Data produk & kupon ============ */
+    let currentProductType = "";
+    let baseHarga = 0;
+    let hargaAkhir = 0;
+    let selectedMethod = "QRIS";
+    let kuponAktifDipakai = null; // simpan kode kupon yang lagi valid dipakai
+    const nomorOwner = "6287868300595"; // ganti dengan nomor WA owner sebenarnya
+
+    function openForm(type) {
+      currentProductType = type;
+      document.getElementById('nama').value = "";
+      document.getElementById('nomor').value = "";
+      document.getElementById('kupon').value = "";
+      document.getElementById('formDiscount').textContent = "";
+      selectPayment('QRIS');
+      resetVerifikasi();
+
+      if(type === 'panel') {
+        document.getElementById('formTitle').textContent = "Beli Panel Bot Whatsapp";
+        document.getElementById('panelContainer').style.display = "block";
+        document.getElementById('durasiContainer').style.display = "none";
+        document.getElementById('kapasitasPanel').selectedIndex = 0;
+      } else {
+        document.getElementById('formTitle').textContent = "Sewa Bot WhatsApp";
+        document.getElementById('panelContainer').style.display = "none";
+        document.getElementById('durasiContainer').style.display = "block";
+        document.getElementById('durasiSewa').selectedIndex = 0;
+      }
+
+      updateHarga();
+      document.getElementById('formModal').style.display = 'flex';
+    }
+
+    function updateHarga() {
+      if(currentProductType === 'panel') {
+        const select = document.getElementById('kapasitasPanel');
+        baseHarga = parseInt(select.options[select.selectedIndex].getAttribute('data-harga'));
+      } else {
+        const select = document.getElementById('durasiSewa');
+        baseHarga = parseInt(select.options[select.selectedIndex].getAttribute('data-harga'));
+      }
+      hitungDiskon();
+    }
+
+    /* ============ Kupon — divalidasi lewat backend ============ */
+    let debounceKupon = null;
+    function hitungDiskon() {
+      hargaAkhir = baseHarga;
+      kuponAktifDipakai = null;
+      const discountDiv = document.getElementById('formDiscount');
+      const kodeKupon = document.getElementById('kupon').value.trim().toUpperCase();
+
+      document.getElementById('formPrice').textContent = `Rp ${hargaAkhir.toLocaleString('id-ID')}`;
+      discountDiv.textContent = "";
+
+      if(!kodeKupon) return;
+
+      if(!BACKEND_URL){
+        discountDiv.textContent = 'Backend belum terhubung, kupon tidak bisa dicek.';
+        return;
+      }
+
+      clearTimeout(debounceKupon);
+      debounceKupon = setTimeout(async () => {
+        try{
+          const res = await fetch(`${BACKEND_URL}/api/coupons/validate`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ kode: kodeKupon, harga: baseHarga })
+          });
+          const data = await res.json();
+          if(data.valid){
+            hargaAkhir = data.hargaAkhir;
+            kuponAktifDipakai = kodeKupon;
+            discountDiv.textContent = `Kupon Berhasil! Potongan Rp ${data.potongan.toLocaleString('id-ID')} — Harga jadi: Rp ${hargaAkhir.toLocaleString('id-ID')}`;
+          }else{
+            discountDiv.textContent = data.alasan || 'Kupon tidak valid.';
+          }
+          document.getElementById('formPrice').textContent = `Rp ${hargaAkhir.toLocaleString('id-ID')}`;
+        }catch(e){
+          discountDiv.textContent = 'Gagal mengecek kupon: ' + e.message;
+        }
+      }, 400);
+    }
+
+    /* ============ Verifikasi nomor WA ============ */
+    let nomorTerverifikasi = false;
+    const btnLanjut = document.getElementById('btnLanjut');
+    const statusVerifikasi = document.getElementById('statusVerifikasi');
+    const verifBadge = document.getElementById('verifBadge');
+
+    function resetVerifikasi(){
+      nomorTerverifikasi = false;
+      document.getElementById('verifikasiBox').style.display = 'none';
+      document.getElementById('kodeVerifikasi').value = '';
+      statusVerifikasi.textContent = '';
+      statusVerifikasi.className = '';
+      verifBadge.textContent = 'Belum diverifikasi';
+      verifBadge.className = 'verif-badge';
+      btnLanjut.disabled = true;
+      btnLanjut.textContent = 'VERIFIKASI NOMOR DULU';
+    }
+
+    async function kirimKodeVerifikasi(){
+      const nomor = document.getElementById('nomor').value.trim();
+      const waRegex = /^62\d{8,13}$/;
+
+      if(!BACKEND_URL){
+        statusVerifikasi.textContent = 'Backend belum terhubung — hubungi admin.';
+        statusVerifikasi.className = 'err';
+        return;
+      }
+      if(!waRegex.test(nomor)){
+        statusVerifikasi.textContent = 'Format nomor salah. Gunakan 62xxxxxxxxxx.';
+        statusVerifikasi.className = 'err';
+        return;
+      }
+
+      statusVerifikasi.textContent = 'Mengirim kode ke WhatsApp kamu...';
+      statusVerifikasi.className = '';
+
+      try{
+        const res = await fetch(`${BACKEND_URL}/api/verify/kirim`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ nomor })
+        });
+        const data = await res.json();
+        if(data.ok){
+          document.getElementById('verifikasiBox').style.display = 'block';
+          statusVerifikasi.textContent = data.pesan;
+          statusVerifikasi.className = 'ok';
+        }else{
+          statusVerifikasi.textContent = data.error || 'Gagal mengirim kode.';
+          statusVerifikasi.className = 'err';
+        }
+      }catch(e){
+        statusVerifikasi.textContent = 'Gagal menghubungi backend: ' + e.message;
+        statusVerifikasi.className = 'err';
+      }
+    }
+
+    async function cekKodeVerifikasi(){
+      const nomor = document.getElementById('nomor').value.trim();
+      const kode = document.getElementById('kodeVerifikasi').value.trim();
+
+      if(!kode){
+        statusVerifikasi.textContent = 'Masukkan kode yang dikirim ke WhatsApp kamu.';
+        statusVerifikasi.className = 'err';
+        return;
+      }
+
+      try{
+        const res = await fetch(`${BACKEND_URL}/api/verify/cek`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ nomor, kode })
+        });
+        const data = await res.json();
+        if(data.ok){
+          nomorTerverifikasi = true;
+          statusVerifikasi.textContent = data.pesan;
+          statusVerifikasi.className = 'ok';
+          verifBadge.textContent = 'Terverifikasi ✓';
+          verifBadge.className = 'verif-badge ok';
+          btnLanjut.disabled = false;
+          btnLanjut.textContent = 'LANJUTKAN PEMBELIAN';
+        }else{
+          statusVerifikasi.textContent = data.error || 'Kode salah.';
+          statusVerifikasi.className = 'err';
+        }
+      }catch(e){
+        statusVerifikasi.textContent = 'Gagal menghubungi backend: ' + e.message;
+        statusVerifikasi.className = 'err';
+      }
+    }
+
+    function selectPayment(method) {
+      selectedMethod = method;
+      document.getElementById('opt-qris').classList.remove('active');
+      document.getElementById('opt-dana').classList.remove('active');
+      document.getElementById('opt-gopay').classList.remove('active');
+
+      if(method === 'QRIS') document.getElementById('opt-qris').classList.add('active');
+      if(method === 'DANA') document.getElementById('opt-dana').classList.add('active');
+      if(method === 'GoPay') document.getElementById('opt-gopay').classList.add('active');
+    }
+
+    function closeForm() {
+      document.getElementById('formModal').style.display = 'none';
+    }
+
+    async function prosesPembayaran() {
+      const namaPembeli = document.getElementById('nama').value.trim();
+      const nomorWA = document.getElementById('nomor').value.trim();
+      const waRegex = /^62\d{9,13}$/;
+
+      if (!namaPembeli || !nomorWA) {
+        alert("Nama & Nomor WA wajib diisi!");
+        return;
+      }
+      if (!waRegex.test(nomorWA)) {
+        alert("Format nomor WA salah! Gunakan format 62xxxxxxxxxx (awali dengan 62)");
+        return;
+      }
+      if (!nomorTerverifikasi) {
+        alert("Verifikasi nomor WhatsApp kamu dulu sebelum lanjut.");
+        return;
+      }
+
+      // Tandai kupon terpakai di backend (kalau ada kupon valid dipakai)
+      if (kuponAktifDipakai && BACKEND_URL) {
+        try {
+          await fetch(`${BACKEND_URL}/api/coupons/${kuponAktifDipakai}/pakai`, { method: 'POST' });
+        } catch (e) {
+          console.log('Gagal update pemakaian kupon:', e.message);
+        }
+      }
+
+      closeForm();
+
+      document.getElementById('qrAmount').textContent = hargaAkhir.toLocaleString('id-ID');
+      document.getElementById('payModalTitle').textContent = `BAYAR VIA ${selectedMethod}`;
+
+      const qrisBox = document.getElementById('qrisBox');
+      const manualBox = document.getElementById('manualBox');
+
+      if(selectedMethod === 'QRIS') {
+        qrisBox.style.display = "block";
+        manualBox.style.display = "none";
+        document.getElementById('payModalSub').textContent = "Scan barcode QRIS di bawah ini melalui E-Wallet/Bank";
+      } else {
+        qrisBox.style.display = "none";
+        manualBox.style.display = "block";
+        document.getElementById('payModalSub').textContent = `Silahkan transfer ke nomor ${selectedMethod} Store berikut`;
+      }
+
+      let infoPaket = "";
+      if(currentProductType === 'panel') {
+        const select = document.getElementById('kapasitasPanel');
+        infoPaket = `Panel Bot Whatsapp Kapasitas [${select.value}]`;
+      } else {
+        const select = document.getElementById('durasiSewa');
+        infoPaket = `Sewa Bot WhatsApp Durasi [${select.value}]`;
+      }
+
+      const kodeKupon = document.getElementById('kupon').value.trim().toUpperCase() || "-";
+      const pesan = `Halo Owner XITERCSX 👋%0A%0ASaya mau konfirmasi orderan via Website:%0A• *Nama/Username* : ${encodeURIComponent(namaPembeli)}%0A• *No HP Pembeli (terverifikasi)* : ${encodeURIComponent(nomorWA)}%0A• *Produk* : ${encodeURIComponent(infoPaket)}%0A• *Metode Bayar* : ${selectedMethod}%0A• *Kupon* : ${kodeKupon}%0A• *Total Transfer* : Rp ${hargaAkhir.toLocaleString('id-ID')}%0A%0ABerikut saya lampirkan bukti transfernya ya min. Mohon segera diproses!`;
+
+      document.getElementById('linkWA').href = `https://wa.me/${nomorOwner}?text=${pesan}`;
+      document.getElementById('paymentModal').style.display = 'flex';
+    }
+
+    function closePayment() {
+      document.getElementById('paymentModal').style.display = 'none';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+[
+  {
+    "kode": "DISKON10",
+    "tipe": "persen",
+    "nilai": 10,
+    "minHarga": 0,
+    "limit": 100,
+    "terpakai": 0,
+    "aktif": true
+  },
+  {
+    "kode": "HEMAT5K",
+    "tipe": "flat",
+    "nilai": 5000,
+    "minHarga": 10000,
+    "limit": 50,
+    "terpakai": 0,
+    "aktif": true
+  }
+]
